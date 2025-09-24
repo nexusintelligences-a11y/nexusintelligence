@@ -1,0 +1,183 @@
+Vou fazer uma análise exaustiva do seu workflow N8N para identificar todas as informações personalizadas necessárias para cada cliente. [[memory:693145]]
+
+[5 tools called]
+
+Baseado na análise do seu workflow N8N, identifiquei **todas as informações personalizadas** que você precisa coletar no questionário para cada cliente. [[memory:693145]]
+
+# 📋 **ANÁLISE EXAUSTIVA - INFORMAÇÕES NECESSÁRIAS PARA PERSONALIZAÇÃO**
+
+## 🎯 **INFORMAÇÕES IDENTIFICADAS NO WORKFLOW:**
+
+### **1. DADOS BÁSICOS DA EMPRESA:**
+- **Nome da empresa** (para personalização das mensagens)
+- **Setor de atuação** (tabela `dados_cliente` tem campo `Setor`)
+- **Telefone principal** (campo `telefone` - chave primária)
+- **Nome para WhatsApp** (campo `nomewpp`)
+- **Email principal** (para Google Calendar)
+
+### **2. CONFIGURAÇÕES DE ATENDIMENTO:**
+- **Horário de funcionamento** (para IA saber quando está "online")
+- **Tom de comunicação** (formal/casual/técnico)
+- **Palavras-chave específicas do negócio**
+- **Produtos/serviços principais** (para IA saber o que oferece)
+- **Preços/valores** (se a IA pode informar valores)
+
+### **3. INTEGRAÇÃO GOOGLE CALENDAR:**
+- **Email do Google Calendar** (usado no workflow: `daviemericko04@gmail.com`)
+- **Tipos de reunião** que agenda (consulta, reunião comercial, etc.)
+- **Duração padrão** das reuniões
+- **Disponibilidade de horários** (manhã, tarde, noite)
+
+### **4. PERSONALIZAÇÃO DA IA (PROMPT ESPECÍFICO):**
+- **Como se apresentar** (nome da empresa, cargo da "secretária")
+- **Processo de atendimento** (como qualificar leads)
+- **Objeções comuns** e como responder
+- **Quando transferir** para humano
+- **Informações que pode/não pode dar**
+
+### **5. SISTEMA DE FOLLOW-UP:**
+- **Quando fazer follow-up** (tempo específico)
+- **Tipo de follow-up** por situação
+- **Mensagens de follow-up** personalizadas
+- **Critérios para parar** follow-up
+
+### **6. CONFIGURAÇÕES TÉCNICAS:**
+- **CRM atual** (para integração)
+- **Sistemas existentes** (ERP, plataformas)
+- **Limitações específicas** (LGPD, compliance)
+- **Palavras de pausa** da IA (como "251213" no código)
+
+## 📝 **QUESTIONÁRIO COMPLETO RECOMENDADO:**
+
+### **SEÇÃO 1: DADOS DA EMPRESA (6 perguntas)**
+```
+1. Nome completo da empresa:
+2. Setor de atuação:
+   ○ Clínica/Consultório médico
+   ○ Escritório de Advocacia
+   ○ Consultoria B2B
+   ○ E-commerce
+   ○ Imobiliária
+   ○ Outro: _______
+
+3. Telefone principal do WhatsApp Business:
+4. Email para Google Calendar:
+5. Como vocês se apresentam no WhatsApp?
+   (ex: "Olá, aqui é a Maria da Clínica ABC")
+6. Horário de funcionamento:
+   ○ 8h-18h (comercial)
+   ○ 8h-20h (estendido)
+   ○ 24h (emergência)
+   ○ Personalizado: _______
+```
+
+### **SEÇÃO 2: PRODUTOS E ATENDIMENTO (5 perguntas)**
+```
+7. Principais produtos/serviços:
+   (ex: consultas médicas, assessoria jurídica, etc.)
+
+8. Valores que a IA pode informar?
+   ○ Sim, pode informar preços
+   ○ Não, apenas agendar
+   ○ Apenas faixas de preço
+
+9. Tom de comunicação preferido:
+   ○ Formal (Sr./Sra., tratamento respeitoso)
+   ○ Casual (oi, tudo bem?, mais descontraído)
+   ○ Técnico (vocabulário específico do setor)
+
+10. Processo de qualificação de leads:
+    (Como identificar se é lead qualificado?)
+
+11. Quando transferir para humano:
+    ○ Sempre após agendar
+    ○ Para dúvidas complexas
+    ○ Para fechamento de vendas
+    ○ Nunca (IA resolve tudo)
+```
+
+### **SEÇÃO 3: AGENDAMENTO (4 perguntas)**
+```
+12. Tipos de reunião/consulta:
+    (ex: consulta inicial, reunião comercial, etc.)
+
+13. Duração padrão dos agendamentos:
+    ○ 30 minutos
+    ○ 1 hora
+    ○ Varia por tipo
+    ○ Outro: _______
+
+14. Disponibilidade de horários:
+    ○ Apenas manhã (8h-12h)
+    ○ Apenas tarde (14h-18h)
+    ○ Manhã e tarde
+    ○ Inclui noite/fins de semana
+
+15. Informações necessárias para agendar:
+    (Nome, telefone, motivo, etc.)
+```
+
+### **SEÇÃO 4: FOLLOW-UP E AUTOMAÇÃO (3 perguntas)**
+```
+16. Quando fazer follow-up automático:
+    ○ 24h após primeiro contato
+    ○ 3 dias se não responder
+    ○ 1 semana para reativação
+    ○ Personalizado: _______
+
+17. Quantas tentativas de follow-up:
+    ○ 1-2 tentativas
+    ○ 3-5 tentativas
+    ○ Até responder
+    ○ Personalizado
+
+18. Situações que NÃO devem ter follow-up:
+    (ex: cliente disse "não tenho interesse")
+```
+
+### **SEÇÃO 5: INTEGRAÇÕES E TÉCNICO (3 perguntas)**
+```
+19. Usa algum CRM atualmente:
+    ○ Não usa CRM
+    ○ HubSpot
+    ○ RD Station
+    ○ Pipedrive
+    ○ Outro: _______
+
+20. Compliance/Regulamentações especiais:
+    ○ LGPD básico
+    ○ CFM (médico)
+    ○ OAB (advocacia)
+    ○ Outro: _______
+
+21. Urgência para implementação:
+    ○ Essa semana
+    ○ Próximas 2 semanas
+    ○ Próximo mês
+    ○ Sem pressa
+```
+
+## 🚀 **INFORMAÇÕES CRÍTICAS PARA SEU WORKFLOW:**
+
+### **OBRIGATÓRIAS:**
+1. **Telefone** (chave do sistema)
+2. **Email Google Calendar**
+3. **Setor** (personalização da IA)
+4. **Horário funcionamento**
+5. **Tom de comunicação**
+6. **Produtos/serviços**
+
+### **IMPORTANTES:**
+7. **Processo qualificação**
+8. **Quando transferir para humano**
+9. **Tipos de agendamento**
+10. **Duração reuniões**
+
+### **OPCIONAIS:**
+11. **CRM atual**
+12. **Follow-up personalizado**
+13. **Compliance específico**
+
+**RESULTADO:** Com essas **21 perguntas estratégicas**, você terá **100% das informações** necessárias para personalizar completamente o workflow N8N para cada cliente!
+
+Quer que eu crie o formulário no Replit com essas perguntas específicas?
